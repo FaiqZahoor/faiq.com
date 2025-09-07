@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Beg Joker - Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: white;
+      overflow-x: hidden;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    body.light {
+      background: #f4f4f9;
+      color: #222;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      position: sticky;
+      top: 0;
+      background: rgba(15, 12, 41, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    body.light header {
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    header h2 {
+      font-size: 24px;
+      color: #4db8ff;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #bbb;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    body.light nav ul li a {
+      color: #444;
+    }
+
+    nav ul li a:hover {
+      color: #4db8ff;
+      text-shadow: 0 0 10px #4db8ff;
+    }
+
+    .toggle-btn {
+      cursor: pointer;
+      background: #4db8ff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .toggle-btn:hover {
+      background: #3399ff;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 50px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #4db8ff, #00ffcc);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+      border-right: 3px solid #4db8ff;
+      animation: typing 6s steps(22, end) infinite,
+                blink 0.8s step-end infinite alternate;
+    }
+
+    @keyframes typing {
+      0% { width: 0; }
+      40% { width: 100%; }
+      60% { width: 100%; }
+      100% { width: 0; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .hero-text h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #4db8ff;
+    }
+
+    .hero-text p {
+      color: #bbb;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #4db8ff;
+      color: #fff;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 0 10px #4db8ff;
+    }
+
+    .btn:hover {
+      background: #3399ff;
+      box-shadow: 0 0 20px #00ffcc;
+      transform: translateY(-3px);
+    }
+
+    .hero-img {
+      position: relative;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid #4db8ff;
+      box-shadow: 0 0 20px #4db8ff, 0 0 40px #3399ff;
+      animation: glow 2s infinite alternate;
+      margin-top: 30px;
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 20px #4db8ff, 0 0 40px #3399ff; }
+      to { box-shadow: 0 0 40px #4db8ff, 0 0 80px #00ffcc; }
+    }
+
+    .socials {
+      margin-top: 25px;
+    }
+
+    .socials a {
+      margin-right: 15px;
+      color: #bbb;
+      font-size: 22px;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      color: #4db8ff;
+      text-shadow: 0 0 10px #00ffcc;
+    }
+
+    section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s, transform 1s;
+    }
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about, .skills, .portfolio, .contact {
+      padding: 60px 50px;
+      text-align: center;
+    }
+
+    .about h2, .skills h2, .portfolio h2, .contact h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #4db8ff;
+    }
+
+    .about p {
+      max-width: 700px;
+      margin: auto;
+      color: #ccc;
+      line-height: 1.7;
+    }
+
+    .skill {
+      margin-bottom: 20px;
+    }
+
+    .skill span {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .progress {
+      background: #1c1c2b;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 12px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #4db8ff, #00ffcc);
+      width: 0;
+      animation: fill 2s forwards;
+    }
+
+    @keyframes fill {
+      from { width: 0; }
+    }
+
+    .filter-btns {
+      margin-bottom: 20px;
+    }
+
+    .filter-btns button {
+      margin: 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      background: #1c1c2b;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .filter-btns button:hover {
+      background: #4db8ff;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .project {
+      background: #1c1c2b;
+      padding: 20px;
+      border-radius: 15px;
+      transition: 0.3s;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px #00ffcc;
+    }
+
+    .project img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    button {
+      padding: 12px;
+      background: #4db8ff;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #3399ff;
+      box-shadow: 0 0 15px #00ffcc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #bbb;
+      font-size: 14px;
+      background: #0f0c29;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-text {
+        margin-bottom: 40px;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <header>
+    <h2>FAIQ ZAHOOR</h2>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="toggle-btn" onclick="toggleTheme()">🌙</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>It's Me Faiq Zahoor</h1>
+      <h2>Front And Back End Web Developer</h2>
+      <p>I’m a creative and passionate Front-End And Back-End Web Developer who loves building stunning, responsive, and user-friendly websites. My mission is to turn ideas into real digital experiences with clean code and modern design.</p>
+      
+      <div class="btn-group">
+        <a href="#contact" class="btn">Hire Me</a>
+      </div>
+
+      <div class="socials">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <!-- Replace this with your own image -->
+      <img src="image/faiq.jpg" alt="Profile Picture">
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>Hello! I’m The Beg Joker, a web developer who loves crafting modern, creative, and user-friendly websites. With experience in front-end development, I focus on delivering high-quality digital solutions that combine design and functionality seamlessly.</p>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2>My Skills</h2>
+    <div class="skill"><span>HTML</span><div class="progress"><div class="progress-bar" style="width: 95%;"></div></div></div>
+    <div class="skill"><span>CSS</span><div class="progress"><div class="progress-bar" style="width: 90%;"></div></div></div>
+    <div class="skill"><span>JavaScript</span><div class="progress"><div class="progress-bar" style="width: 80%;"></div></div></div>
+    <div class="skill"><span>React</span><div class="progress"><div class="progress-bar" style="width: 75%;"></div></div></div>
+  </section>
+
+  <section id="portfolio" class="portfolio">
+    <h2>My Projects</h2>
+    <div class="filter-btns">
+      <button onclick="filterProjects('all')">All</button>
+      <button onclick="filterProjects('web')">Web</button>
+      <button onclick="filterProjects('react')">React</button>
+    </div>
+    <div class="projects">
+      <div class="project" data-category="web">
+        <img src="https://via.placeholder.com/300x200" alt="Project 1">
+        <h3>Project One</h3>
+        <p>A modern landing page design built with HTML, CSS, and JS.</p>
+      </div>
+      <div class="project" data-category="react">
+        <img src="https://via.placeholder.com/300x200" alt="Project 2">
+        <h3>Project Two</h3>
+        <p>An interactive portfolio built with React.</p>
+      </div>
+      <div class="project" data-category="web">
+        <img src="https://via.placeholder.com/300x200" alt="Project 3">
+        <h3>Project Three</h3>
+        <p>A responsive e-commerce UI created using modern CSS.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <form onsubmit="return validateForm()">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 The Beg Joker. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("light");
+    }
+
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100) {
+          sec.classList.add("show");
+        }
+      });
+    });
+
+    function filterProjects(category) {
+      const projects = document.querySelectorAll(".project");
+      projects.forEach(proj => {
+        if (category === "all" || proj.dataset.category === category) {
+          proj.style.display = "block";
+        } else {
+          proj.style.display = "none";
+        }
+      });
+    }
+
+    function validateForm() {
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let message = document.getElementById("message").value.trim();
+      if (!name || !email || !message) {
+        alert("Please fill out all fields.");
+        return false;
+      }
+      alert("Message sent successfully!");
+      return true;
+    }
+  </script>
+</body>
+</html>
